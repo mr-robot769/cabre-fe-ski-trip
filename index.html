@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Trip Registration - Feb 5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 30px;
+            border-radius: 6px;
+        }
+
+        .info-box h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 6px 0;
+            color: #1e40af;
+        }
+
+        .info-box li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 30px;
+            border-radius: 6px;
+        }
+
+        .warning-box strong {
+            color: #92400e;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #1e3a8a;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #dc2626;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .skier-card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .skier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .skier-number {
+            background: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .add-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .add-btn:hover {
+            background: #059669;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 6px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .rental-fields {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border: 2px solid #dbeafe;
+        }
+
+        .cost-summary {
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .cost-summary h3 {
+            color: #065f46;
+            margin-bottom: 15px;
+        }
+
+        .cost-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #d1fae5;
+        }
+
+        .cost-total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #065f46;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #10b981;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .help-text {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛷️ Hamm Homeschool Ski Trip</h1>
+            <p>Thursday, February 5, 2025 | 10am - 5pm</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Trip Details</h3>
+            <ul>
+                <li><strong>Cost:</strong> $30/person (includes lift ticket + FREE rentals!)</li>
+                <li><strong>Beginner Lessons:</strong> $5 (ages 7+, non-refundable)</li>
+                <li><strong>Extend to 7pm:</strong> $5 extra</li>
+                <li><strong>Minimum:</strong> 15 people required</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ IMPORTANT DEADLINES:</strong> All information, waivers, and payment must be submitted by January 29. Late rental registration costs $20 extra per person!
+        </div>
+
+        <form class="form-content" id="skiTripForm">
+            <h2 class="section-title">Parent/Guardian Information</h2>
+            
+            <div class="form-group">
+                <label>Parent/Guardian Full Name <span class="required">*</span></label>
+                <input type="text" id="parentName" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone" required>
+                </div>
+            </div>
+
+            <h2 class="section-title">Skier Information</h2>
+            <p class="help-text" style="margin-bottom: 20px;">Add all family members who will be skiing. Click "Add Another Skier" for each person.</p>
+
+            <div id="skiersContainer"></div>
+
+            <button type="button" class="add-btn" onclick="addSkier()">+ Add Another Skier</button>
+
+            <h2 class="section-title">Waiver Confirmation</h2>
+            
+            <div class="warning-box">
+                <strong>REQUIRED:</strong> All parents, adults, and chaperones must sign the waiver at:<br>
+                <a href="https://waivers.edgeauditor.com/auto-setup/cab/1w6odc" target="_blank" style="color: #1e40af; text-decoration: underline;">https://waivers.edgeauditor.com/auto-setup/cab/1w6odc</a>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="waiverConfirm" required>
+                <label for="waiverConfirm">I confirm that all required adults have signed the waiver and I have saved the confirmation email(s) <span class="required">*</span></label>
+            </div>
+
+            <div class="cost-summary" id="costSummary">
+                <h3>Cost Summary</h3>
+                <div class="cost-line">
+                    <span>Base Cost (Lift + Rentals):</span>
+                    <span id="baseCost">$0.00</span>
+                </div>
+                <div class="cost-line">
+                    <span>Lessons:</span>
+                    <span id="lessonsCost">$0.00</span>
+                </div>
+                <div class="cost-line">
+                    <span>Extended Hours (past 5pm):</span>
+                    <span id="extendedCost">$0.00</span>
+                </div>
+                <div class="cost-line cost-total">
+                    <span>TOTAL DUE:</span>
+                    <span id="totalCost">$0.00</span>
+                </div>
+            </div>
+
+            <h2 class="section-title">Additional Information</h2>
+
+            <div class="form-group">
+                <label>Special Accommodations or Notes (optional)</label>
+                <textarea id="notes" rows="4" placeholder="Any medical conditions, special needs, or other information we should know..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Registration</button>
+        </form>
+    </div>
+
+    <script>
+        let skierCount = 0;
+
+        function addSkier() {
+            skierCount++;
+            const container = document.getElementById('skiersContainer');
+            
+            const skierCard = document.createElement('div');
+            skierCard.className = 'skier-card';
+            skierCard.id = `skier-${skierCount}`;
+            
+            skierCard.innerHTML = `
+                <div class="skier-header">
+                    <span class="skier-number">Skier #${skierCount}</span>
+                    ${skierCount > 1 ? `<button type="button" class="remove-btn" onclick="removeSkier(${skierCount})">Remove</button>` : ''}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" name="skierName[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age <span class="required">*</span></label>
+                        <input type="number" name="skierAge[]" min="1" max="100" required>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="needsRental-${skierCount}" name="needsRental[]" onchange="toggleRentalFields(${skierCount})">
+                    <label for="needsRental-${skierCount}">Equipment Rental Needed (FREE if registered on time)</label>
+                </div>
+
+                <div id="rentalFields-${skierCount}" class="rental-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Height (inches) <span class="required">*</span></label>
+                            <input type="number" name="height[]" min="30" max="90">
+                            <p class="help-text">Example: 5'6" = 66 inches</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (lbs) <span class="required">*</span></label>
+                            <input type="number" name="weight[]" min="30" max="400">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Shoe Size <span class="required">*</span></label>
+                            <input type="text" name="shoeSize[]" placeholder="e.g., 8.5">
+                        </div>
+                        <div class="form-group">
+                            <label>Equipment Type <span class="required">*</span></label>
+                            <select name="equipmentType[]">
+                                <option value="">Select...</option>
+                                <option value="skis">Skis</option>
+                                <option value="snowboard">Snowboard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ability Level <span class="required">*</span></label>
+                        <select name="abilityLevel[]">
+                            <option value="">Select...</option>
+                            <option value="beginner">Beginner (Never skied/boarded)</option>
+                            <option value="novice">Novice (1-2 times)</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="needsLesson-${skierCount}" name="needsLesson[]" onchange="updateCost()">
+                    <label for="needsLesson-${skierCount}">Beginner Group Lesson - $5 (ages 7+, non-refundable)</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="extendTime-${skierCount}" name="extendTime[]" onchange="updateCost()">
+                    <label for="extendTime-${skierCount}">Extend to 7pm - $5 extra</label>
+                </div>
+            `;
+            
+            container.appendChild(skierCard);
+            updateCost();
+        }
+
+        function removeSkier(id) {
+            const skier = document.getElementById(`skier-${id}`);
+            if (skier) {
+                skier.remove();
+                updateCost();
+            }
+        }
+
+        function toggleRentalFields(id) {
+            const checkbox = document.getElementById(`needsRental-${id}`);
+            const fields = document.getElementById(`rentalFields-${id}`);
+            const inputs = fields.querySelectorAll('input, select');
+            
+            if (checkbox.checked) {
+                fields.style.display = 'block';
+                inputs.forEach(input => input.required = true);
+            } else {
+                fields.style.display = 'none';
+                inputs.forEach(input => input.required = false);
+            }
+        }
+
+        function updateCost() {
+            const skiers = document.querySelectorAll('.skier-card').length;
+            const lessons = document.querySelectorAll('input[name="needsLesson[]"]:checked').length;
+            const extended = document.querySelectorAll('input[name="extendTime[]"]:checked').length;
+
+            const baseCost = skiers * 30;
+            const lessonsCost = lessons * 5;
+            const extendedCost = extended * 5;
+            const total = baseCost + lessonsCost + extendedCost;
+
+            document.getElementById('baseCost').textContent = `$${baseCost.toFixed(2)}`;
+            document.getElementById('lessonsCost').textContent = `$${lessonsCost.toFixed(2)}`;
+            document.getElementById('extendedCost').textContent = `$${extendedCost.toFixed(2)}`;
+            document.getElementById('totalCost').textContent = `$${total.toFixed(2)}`;
+        }
+
+        document.getElementById('skiTripForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                parentName: document.getElementById('parentName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                waiverConfirmed: document.getElementById('waiverConfirm').checked,
+                notes: document.getElementById('notes').value,
+                skiers: [],
+                totalCost: document.getElementById('totalCost').textContent
+            };
+
+            document.querySelectorAll('.skier-card').forEach((card, index) => {
+                const skierData = {
+                    name: card.querySelector('input[name="skierName[]"]').value,
+                    age: card.querySelector('input[name="skierAge[]"]').value,
+                    needsRental: card.querySelector('input[name="needsRental[]"]').checked,
+                    needsLesson: card.querySelector('input[name="needsLesson[]"]').checked,
+                    extendTime: card.querySelector('input[name="extendTime[]"]').checked
+                };
+
+                if (skierData.needsRental) {
+                    skierData.height = card.querySelector('input[name="height[]"]').value;
+                    skierData.weight = card.querySelector('input[name="weight[]"]').value;
+                    skierData.shoeSize = card.querySelector('input[name="shoeSize[]"]').value;
+                    skierData.equipmentType = card.querySelector('select[name="equipmentType[]"]').value;
+                    skierData.abilityLevel = card.querySelector('select[name="abilityLevel[]"]').value;
+                }
+
+                formData.skiers.push(skierData);
+            });
+
+            console.log('Form Data:', formData);
+            
+            alert('✅ Registration Submitted!\n\nThank you for registering! You will receive a confirmation email shortly.\n\nNext Steps:\n1. Check your email for confirmation\n2. Make sure all adults have signed the waiver\n3. Submit payment by January 29\n\nTotal Due: ' + formData.totalCost);
+            
+            // In real implementation, you would send this data to your backend or Google Sheets
+        });
+
+        // Add first skier automatically when page loads
+        window.onload = function() {
+            addSkier();
+        };
+    </script>
+</body>
+</html>
